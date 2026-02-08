@@ -35,8 +35,9 @@ install_dms() {
   log "Running DMS initial setup"
   dms setup || true
 
-  log "Enabling DMS systemd user service"
-  systemctl --user enable dms || true
+  # DMS is started directly via exec-once in hyprland.conf
+  # Disable the systemd user service to avoid race conditions
+  systemctl --user disable dms 2>/dev/null || true
 
   # Create hypr/dms directory for config includes
   mkdir -p "$HOME/.config/hypr/dms"
