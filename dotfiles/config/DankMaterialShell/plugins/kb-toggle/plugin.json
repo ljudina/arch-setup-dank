@@ -1,0 +1,10 @@
+{
+  "id": "kbToggle",
+  "name": "Keyboard Layout Toggle",
+  "description": "Toggle keyboard layout via Hyprland",
+  "version": "1.0.0",
+  "author": "you",
+  "type": "widget",
+  "capabilities": ["dankbar-widget"],
+  "component": "./KbToggle.qml"
+}
