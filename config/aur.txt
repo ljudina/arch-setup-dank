@@ -1,0 +1,11 @@
+thorium-browser-bin
+etcher
+calcure
+hyprshot
+wf-recorder-gui
+postman-bin
+ledger-udev
+ledger-live-bin
+# DMS optional dependencies
+cliphist
+matugen

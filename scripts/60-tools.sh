@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+source "$ROOT_DIR/scripts/lib.sh"
+
+install_atuin() {
+  if command -v atuin >/dev/null 2>&1; then
+    log "Atuin already installed"
+    return 0
+  fi
+  log "Installing Atuin"
+  curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh
+}
+
+install_go_tools() {
+  if ! command -v go >/dev/null 2>&1; then
+    warn "Go not found, skipping Go tools"
+    return 0
+  fi
+
+  log "Installing Go tools (templ, air)"
+  go install github.com/a-h/templ/cmd/templ@latest
+  go install github.com/air-verse/air@latest
+}
+
+install_dms() {
+  if command -v dms >/dev/null 2>&1; then
+    log "DMS already installed"
+  else
+    log "Installing DankMaterialShell via official install script"
+    curl -fsSL https://install.danklinux.com | sh
+  fi
+
+  log "Running DMS initial setup"
+  dms setup || true
+
+  log "Enabling DMS systemd user service"
+  systemctl --user enable dms || true
+
+  # Create hypr/dms directory for config includes
+  mkdir -p "$HOME/.config/hypr/dms"
+  for f in colors.conf layout.conf outputs.conf; do
+    [[ -f "$HOME/.config/hypr/dms/$f" ]] || touch "$HOME/.config/hypr/dms/$f"
+  done
+}
+
+set_gnome_dark() {
+  if ! command -v gsettings >/dev/null 2>&1; then
+    warn "gsettings not available, skipping GNOME dark mode"
+    return 0
+  fi
+  log "Setting GNOME color-scheme prefer-dark (if schema exists)"
+  gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
+}
+
+install_atuin
+install_go_tools
+install_dms
+set_gnome_dark
