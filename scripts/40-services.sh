@@ -4,8 +4,12 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source "$ROOT_DIR/scripts/lib.sh"
 
-# WiFi
-enable_service_now iwd.service
+# WiFi (CachyOS may use NetworkManager instead of iwd)
+if systemctl list-unit-files iwd.service 2>/dev/null | grep -q iwd; then
+  enable_service_now iwd.service
+else
+  warn "iwd.service not found, skipping"
+fi
 
 # Bluetooth
 enable_service_now bluetooth.service

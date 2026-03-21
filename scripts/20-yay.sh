@@ -4,9 +4,14 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source "$ROOT_DIR/scripts/lib.sh"
 
+if command -v paru >/dev/null 2>&1; then
+  log "paru already available, skipping yay install"
+  return 0
+fi
+
 if command -v yay >/dev/null 2>&1; then
   log "yay already installed"
-  exit 0
+  return 0
 fi
 
 log "Installing yay-bin"

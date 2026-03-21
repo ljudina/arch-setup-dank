@@ -26,13 +26,37 @@ pac_install_file() {
   sudo pacman -S --needed --noconfirm $pkgs
 }
 
+IS_CACHYOS=""
+is_cachyos() {
+  if [[ -z "$IS_CACHYOS" ]]; then
+    if grep -qi 'cachyos' /etc/os-release 2>/dev/null; then
+      IS_CACHYOS=1
+    else
+      IS_CACHYOS=0
+    fi
+  fi
+  [[ "$IS_CACHYOS" -eq 1 ]]
+}
+
+get_aur_helper() {
+  if command -v paru >/dev/null 2>&1; then
+    echo paru
+  elif command -v yay >/dev/null 2>&1; then
+    echo yay
+  else
+    err "No AUR helper found (paru or yay)"
+    return 1
+  fi
+}
+
 aur_install_file() {
   local file="$1"
-  local pkgs
+  local pkgs helper
   pkgs="$(read_pkgs_file "$file")"
   [[ -n "$pkgs" ]] || return 0
-  log "AUR install from $(basename "$file")"
-  yay -S --needed --noconfirm $pkgs
+  helper="$(get_aur_helper)"
+  log "AUR install from $(basename "$file") (using $helper)"
+  "$helper" -S --needed --noconfirm $pkgs
 }
 
 enable_service_now() {

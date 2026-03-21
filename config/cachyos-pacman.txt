@@ -1,0 +1,10 @@
+# CachyOS performance
+ananicy-cpp
+cachyos-ananicy-rules
+irqbalance
+cachyos-kernel-manager
+cachyos-rate-mirrors
+
+# Available in CachyOS repos (skip AUR)
+cliphist
+hyprshot

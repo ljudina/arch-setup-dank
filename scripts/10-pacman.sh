@@ -6,3 +6,7 @@ source "$ROOT_DIR/scripts/lib.sh"
 
 pac_install_file "$ROOT_DIR/config/pacman.txt"
 pac_install_file "$ROOT_DIR/config/fonts.txt"
+
+if is_cachyos; then
+  pac_install_file "$ROOT_DIR/config/cachyos-pacman.txt"
+fi
