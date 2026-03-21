@@ -5,6 +5,9 @@ irqbalance
 cachyos-kernel-manager
 cachyos-rate-mirrors
 
+# Resolve conflicts before DMS install
+xcb-util-errors
+
 # Available in CachyOS repos (skip AUR)
 cliphist
 hyprshot

@@ -43,7 +43,7 @@ set_default_shell_zsh() {
   fi
 
   log "Setting default shell to zsh"
-  chsh -s "$zsh_path"
+  sudo chsh -s "$zsh_path" "$USER"
 }
 
 install_ohmyzsh

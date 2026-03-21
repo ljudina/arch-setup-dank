@@ -10,7 +10,7 @@ install_atuin() {
     return 0
   fi
   log "Installing Atuin"
-  curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh
+  curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh -s -- --yes
 }
 
 install_go_tools() {
