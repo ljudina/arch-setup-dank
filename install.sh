@@ -14,6 +14,7 @@ run_step() {
 }
 
 run_step "00-prereq.sh"
+run_step "05-cachyos-mirrors.sh"
 run_step "10-pacman.sh"
 run_step "20-yay.sh"
 run_step "30-aur.sh"
